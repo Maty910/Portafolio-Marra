@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Header } from './Header.jsx';
 import { Footer } from './Footer.jsx';
 import { useLanguage } from './LanguageContext.jsx';
+import { ImageViewer } from './ImageViewer.jsx';
 
 export function ImagesSection() {
   const [selectedPicture, setSelectedPicture] = useState(null);
@@ -39,7 +40,15 @@ export function ImagesSection() {
           {photos.map((src, i) => (
             <div
               key={i}
-              onClick={() => setSelectedPicture(src)}
+              role="button"
+              tabIndex={0}
+              onClick={(event) => setSelectedPicture({ index: i, opener: event.currentTarget })}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setSelectedPicture({ index: i, opener: event.currentTarget });
+                }
+              }}
               className="group relative cursor-zoom-in overflow-hidden rounded-sm break-inside-avoid mb-6 bg-gray-900"
             >
               <img
@@ -65,27 +74,7 @@ export function ImagesSection() {
 
       {/* --- LIGHTBOX (MODAL) --- */}
       {selectedPicture && (
-        <div 
-          className="fixed inset-0 z-100 bg-black/95 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-300"
-          onClick={() => setSelectedPicture(null)}
-        >
-          {/* Botón Cerrar */}
-          <button 
-            className="absolute top-6 right-6 text-white/50 hover:text-yellow-400 transition-colors p-2 z-50 group" 
-            aria-label="Cerrar modal"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8 group-hover:rotate-90 transition-transform duration-300">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-          
-          <img 
-            src={selectedPicture} 
-            alt="Vista completa" 
-            className="max-w-full max-h-[90vh] rounded-sm shadow-2xl scale-in-95 animate-in duration-300 object-contain select-none"
-            onClick={(e) => e.stopPropagation()} 
-          />
-        </div>
+        <ImageViewer images={photos} initialIndex={selectedPicture.index} opener={selectedPicture.opener} onClose={() => setSelectedPicture(null)} />
       )}
 
       <Footer />

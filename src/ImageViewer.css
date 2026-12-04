@@ -1,0 +1,86 @@
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 95%);
+  backdrop-filter: blur(12px);
+}
+
+.image-viewer__image {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  user-select: none;
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.image-viewer__close,
+.image-viewer__arrow {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.5rem;
+  color: white;
+  border-radius: 0.25rem;
+}
+
+.image-viewer__close:enabled,
+.image-viewer__arrow:enabled {
+  cursor: pointer;
+}
+
+.image-viewer__close:focus-visible,
+.image-viewer__arrow:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.image-viewer__close {
+  top: 1.5rem;
+  right: 1.5rem;
+}
+
+.image-viewer__close svg,
+.image-viewer__arrow svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.image-viewer__arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.image-viewer__arrow:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.image-viewer__arrow--previous {
+  left: 0.5rem;
+}
+
+.image-viewer__arrow--next {
+  right: 0.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .image-viewer__close:enabled:hover,
+  .image-viewer__arrow:enabled:hover {
+    background-color: rgb(255 255 255 / 10%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-viewer__image {
+    transition: none;
+  }
+}
