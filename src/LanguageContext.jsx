@@ -206,6 +206,21 @@ translations.es.projectPage = {
   }
 };
 
+translations.en.imageViewer = {
+  dialog: 'Image viewer',
+  close: 'Close image viewer',
+  previous: 'Previous image',
+  next: 'Next image',
+  image: 'Full view'
+};
+translations.es.imageViewer = {
+  dialog: 'Visor de imágenes',
+  close: 'Cerrar visor de imágenes',
+  previous: 'Imagen anterior',
+  next: 'Siguiente imagen',
+  image: 'Vista completa'
+};
+
 export const LanguageProvider = ({ children }) => {
   const [lang, setLang] = useState('es');
 
